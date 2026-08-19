@@ -1,0 +1,30 @@
+import random
+
+def play_guessing_game(low=1, high=100):
+    """Play one round of the number guessing game."""
+    target = random.randint(low, high)
+    attempts = 0
+
+    while True:
+        raw = input(f"Guess a number between {low} and {high}: ")
+        try:
+            guess = int(raw)
+        except ValueError:
+            print(f"'{raw}' isn't a number. Try again.")
+            continue
+
+        if not (low <= guess <= high):
+            print(f"Stay between {low} and {high}.")
+            continue
+
+        attempts += 1
+        if guess == target:
+            print(f"Correct! It took you {attempts} guess(es).")
+            break
+        elif guess < target:
+            print("Too low.")
+        else:
+            print("Too high.")
+
+if __name__ == "__main__":
+    play_guessing_game()
